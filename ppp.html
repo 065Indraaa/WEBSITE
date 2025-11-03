@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepak Bola Indonesia - Portal Interaktif Olahraga Tanah Air</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #E53935;
+            --white: #FFFFFF;
+            --dark: #121212;
+            --grass-green: #2E7D32;
+            --shadow: 0 4px 20px rgba(0,0,0,0.2);
+            --transition: all 0.5s ease;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #000, #2d1b1b);
+            color: var(--white);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(18,18,18,0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary-red), var(--white));
+            -webkit-background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--primary-red);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background: var(--primary-red);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-red);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        #home {
+            background: url('https://cdn.oneesports.id/cdn-data/sites/2/2023/11/BRI-LIGA-1-INDONESIA_PSSI-ORG.jpeg') no-repeat center/cover;
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+        }
+        .home-content {
+            position: relative;
+            z-index: 1;
+        }
+        .timeline {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding: 2rem 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+        .timeline-item {
+            min-width: 250px;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .timeline-item:hover {
+            transform: scale(1.05);
+            background: rgba(229,57,53,0.3);
+        }
+        .history-text {
+            background: rgba(18,18,18,0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .stat-item {
+            background: linear-gradient(135deg, rgba(229,57,53,0.2), rgba(46,125,50,0.2));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: var(--dark);
+            border: 2px solid var(--primary-red);
+            color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .tab-btn.active {
+            background: var(--primary-red);
+            border-color: var(--primary-red);
+        }
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .club-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        .club-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .club-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: var(--white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        .club-card:hover .club-logo {
+            transform: scale(1.1);
+        }
+        .detail-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+        }
+        .club-card:hover .detail-btn {
+            opacity: 1;
+        }
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: linear-gradient(135deg, var(--dark), var(--primary-red));
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .player-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        .player-card:hover {
+            background: rgba(229,57,53,0.2);
+            transform: translateY(-5px);
+        }
+        .stadium-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .stadium-img:hover {
+            transform: scale(1.02);
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: rgba(18,18,18,0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        input, textarea {
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            transition: var(--transition);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+        }
+        button {
+            padding: 1rem;
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        button:hover {
+            background: #c62828;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate {
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+            animation-delay: calc(0.1s * var(--order));
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-red);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .scroll-top.show {
+            opacity: 1;
+        }
+        /* Historical Images */
+        .history-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        .loading-spinner.show {
+            display: block;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--primary-red);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: var(--dark);
+            margin-top: 2rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showSection('home')">Sepak Bola Indonesia</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('home')">Beranda</a></li>
+                <li><a href="#" onclick="showSection('liga')">Liga 1 & Liga 2</a></li>
+                <li><a href="#" onclick="showSection('tentang')">Tentang</a></li>
+                <li><a href="#" onclick="showSection('kontak')">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <div class="home-content animate" style="--order:1;">
+                    <h1 class="home-title">Sepak Bola Indonesia: Dari Akar Rumput Hingga Liga Profesional</h1>
+                    <p class="home-subtitle">Menelusuri sejarah, klub, dan para pemain yang membangun wajah sepak bola tanah air.</p>
+                </div>
+                <div class="timeline" style="--order:2;">
+                    <div class="timeline-item animate" onclick="showTimelineInfo('1930')">
+                        <div class="timeline-year">1930</div>
+                        <p>Berdirinya PSSI</p>
+                    </div>
+                    <div class="timeline-item animate" onclick="showTimelineInfo('1951')">
+                        <div class="timeline-year">1951</div>
+                        <p>Indonesia ikut Asian Games</p>
+                    </div>
+                    <div class="timeline-item animate" onclick="showTimelineInfo('1994')">
+                        <div class="timeline-year">1994</div>
+                        <p>Lahirnya Liga Indonesia</p>
+                    </div>
+                    <div class="timeline-item animate" onclick="showTimelineInfo('2017')">
+                        <div class="timeline-year">2017</div>
+                        <p>Era Liga 1 dimulai</p>
+                    </div>
+                    <div class="timeline-item animate" onclick="showTimelineInfo('2025')">
+                        <div class="timeline-year">2025</div>
+                        <p>Modernisasi Liga 1 dan Liga 2</p>
+                    </div>
+                </div>
+                <div id="timeline-info" style="text-align: center; margin: 2rem 0; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 15px; display: none;">
+                    <h3 id="timeline-title"></h3>
+                    <p id="timeline-desc"></p>
+                </div>
+                <div class="history-text animate" style="--order:3;">
+                    <img class="history-img" src="https://media.bolatimes.com/thumbs/2021/06/25/75184-potret-timnas-indonesia-di-zaman-kolonial-sumber-ceritasejarahcom/730x480-img-75184-potret-timnas-indonesia-di-zaman-kolonial-sumber-ceritasejarahcom.jpg" alt="Timnas Indonesia Zaman Kolonial">
+                    <p>Awal berdirinya PSSI pada 1930 sebagai tonggak sepak bola nasional.</p>
+                    <img class="history-img" src="https://cdns.klimg.com/bola.net/resized/810x540/library/upload/21/2024/02/996x664/sejarah-sepakbola_916feb6.jpg" alt="Aksi Sepak Bola Historis">
+                    <p>Perkembangan kompetisi nasional dari Perserikatan hingga Liga 1.</p>
+                    <p>Profesionalisasi klub dan pemain di era modern.</p>
+                    <img class="history-img" src="https://cdn.grid.id//crop/0x0:0x0/700x0/photo/2021/09/03/voetbal-ten-bandoengjpg-20210903073557.jpg" alt="NIVB Federasi Awal">
+                    <p>Era digital dengan VAR dan streaming global.</p>
+                    <img class="history-img" src="https://cdn.rri.co.id/berita/Denpasar/o/1732666333976-foto_sejatah_sepalnola/f22sl80piklle79.jpeg" alt="Sejarah PSSI">
+                </div>
+                <div class="stats" style="--order:4;">
+                    <div class="stat-item animate" style="--order:1;">
+                        <i class="fas fa-futbol stat-icon"></i>
+                        <div class="stat-number">18</div>
+                        <p>Klub Liga 1</p>
+                    </div>
+                    <div class="stat-item animate" style="--order:2;">
+                        <i class="fas fa-stadium stat-icon"></i>
+                        <div class="stat-number">18</div>
+                        <p>Klub Liga 2</p>
+                    </div>
+                    <div class="stat-item animate" style="--order:3;">
+                        <i class="fas fa-users stat-icon"></i>
+                        <div class="stat-number">>600</div>
+                        <p>Pemain Terdaftar</p>
+                    </div>
+                    <div class="stat-item animate" style="--order:4;">
+                        <i class="fas fa-calendar-alt stat-icon"></i>
+                        <div class="stat-number">1930</div>
+                        <p>Sejak Tahun</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="liga" style="display: none;">
+            <h2 class="section-title">Daftar Klub Liga 1 & Liga 2 Musim 2025</h2>
+            <div class="tabs">
+                <button id="liga1-btn" class="tab-btn active" onclick="switchLiga('liga1', this)">Liga 1</button>
+                <button id="liga2-btn" class="tab-btn" onclick="switchLiga('liga2', this)">Liga 2</button>
+            </div>
+            <div class="loading-spinner" id="liga-spinner">
+                <div class="spinner"></div>
+                <p>Memuat data klub...</p>
+            </div>
+            <div id="liga1-grid" class="clubs-grid"></div>
+            <div id="liga2-grid" class="clubs-grid" style="display: none;"></div>
+        </section>
+
+        <section id="detail" style="display: none;">
+            <button onclick="showSection('liga')" style="margin-bottom: 1rem; padding: 0.8rem 1.5rem; background: var(--primary-red); color: var(--white); border: none; border-radius: 30px;">← Kembali ke Daftar Klub</button>
+            <div class="detail-header animate" style="--order:1;">
+                <img id="detail-logo" class="club-logo-big" src="" alt="" style="width: 200px; border-radius: 20px; box-shadow: var(--shadow);">
+                <div>
+                    <h1 id="detail-name"></h1>
+                    <p id="detail-city-year"></p>
+                    <p id="detail-coach"></p>
+                    <p id="detail-nickname"></p>
+                </div>
+            </div>
+            <div id="detail-history" style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px;" class="animate" style="--order:2;"></div>
+            <h3>Susunan Pemain Terbaru</h3>
+            <div id="detail-players" class="players-grid animate" style="--order:3;"></div>
+            <h3>Stadion Utama</h3>
+            <img id="detail-stadium-img" class="stadium-img" src="" alt="">
+            <div id="detail-stadium-info" style="margin-top: 1rem;" class="animate" style="--order:4;"></div>
+            <div id="detail-identity" style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 15px;" class="animate" style="--order:5;"></div>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="margin-top: 2rem; padding: 0.8rem 1.5rem; background: var(--grass-green); color: var(--white); border: none; border-radius: 30px;">Kembali ke Atas</button>
+        </section>
+
+        <section id="tentang" style="display: none;">
+            <h2 class="section-title">Tentang</h2>
+            <p style="max-width: 800px; margin: 0 auto; text-align: center; padding: 2rem; background: rgba(18,18,18,0.8); border-radius: 15px; box-shadow: var(--shadow);">Tujuan situs: memperkenalkan sejarah dan klub sepak bola Indonesia dengan cara interaktif dan edukatif. Visi: mendigitalisasi sejarah sepak bola nasional untuk generasi muda. Sumber data: PSSI, Liga Indonesia Baru, Wikipedia, dan situs resmi klub.</p>
+            <img src="https://images.unsplash.com/photo-1559776454-4b2a3a6b9a25?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Stadion Ilustratif" style="max-width: 600px; margin: 2rem auto; display: block; border-radius: 15px; box-shadow: var(--shadow); object-fit: cover;">
+        </section>
+
+        <section id="kontak" style="display: none;">
+            <h2 class="section-title">Kontak</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Ingin berbagi informasi atau memberikan koreksi seputar sepak bola Indonesia? Kirimkan pesan Anda di bawah ini.</p>
+            <form id="contact-form">
+                <input type="text" placeholder="Nama Lengkap" required>
+                <input type="email" placeholder="Alamat Email" required>
+                <textarea rows="5" placeholder="Pesan..." required></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+            <div style="text-align: center; margin-top: 3rem;">
+                <i class="fab fa-instagram fa-2x" style="margin: 0 1rem; color: var(--primary-red);"></i>
+                <i class="fab fa-youtube fa-2x" style="margin: 0 1rem; color: var(--primary-red);"></i>
+                <i class="fab fa-twitter fa-2x" style="margin: 0 1rem; color: var(--primary-red);"></i>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Data diperbarui per November 03, 2025 dari Goal.com dan sumber lainnya.</p>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const clubs = {
+            liga1: [
+                { id: 'borneo', name: 'Borneo FC Samarinda', city: 'Samarinda', year: '2014', color: '#D81F33', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/3/3f/Borneo_FC_Samarinda_logo.svg/512px-Borneo_FC_Samarinda_logo.svg.png', history: 'Didirikan 2014, pemuncak klasemen awal musim 2025.', coach: 'Fabio Lefundes', captain: 'Diego Michiels', nickname: 'Pesut Etam', stadium: { name: 'Batakan', capacity: '40000', loc: 'Balikpapan', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Stadion_Batakan_2022.jpg/1200px-Stadion_Batakan_2022.jpg', desc: 'Stadion sementara.' }, players: [{no:14, name:'Stefano Lilipaly', pos:'Gelandang', nat:'Indonesia'}, {no:99, name:'Leo Gaiseka', pos:'Penyerang', nat:'Brasil'}, {no:4, name:'Leo Lelis', pos:'Bek', nat:'Brasil'}, {no:10, name:'Adam Alis', pos:'Gelandang', nat:'Indonesia'}, {no:5, name:'Alfharezzi Buffon', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'persija', name: 'Persija Jakarta', city: 'Jakarta', year: '1928', color: '#FF6200', logo: 'https://upload.wikimedia.org/wikipedia/en/6/6c/Persija_Jakarta_logo.svg', history: 'Didirikan 1928, posisi 2 klasemen 2025.', coach: 'Maurício Souza', captain: 'Rizky Ridho', nickname: 'Macan Kemayoran', stadium: { name: 'Jakarta International Stadium', capacity: '82000', loc: 'Jakarta', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Jakarta_International_Stadium_2022.jpg/1200px-Jakarta_International_Stadium_2022.jpg', desc: 'Stadion modern.' }, players: [{no:6, name:'Rizky Ridho', pos:'Bek', nat:'Indonesia'}, {no:99, name:'Ondřej Kúdela', pos:'Bek', nat:'Ceko'}, {no:11, name:'Marko Šimić', pos:'Penyerang', nat:'Kroasia'}, {no:7, name:'Ryo Matsumura', pos:'Gelandang', nat:'Jepang'}, {no:10, name:'Maciej Gajos', pos:'Gelandang', nat:'Polandia'}] },
+                { id: 'persib', name: 'Persib Bandung', city: 'Bandung', year: '1919', color: '#003087', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Logo_Persib_Bandung_2023.svg/512px-Logo_Persib_Bandung_2023.svg.png', history: 'Didirikan 1919, posisi 3 klasemen 2025.', coach: 'Bojan Hodak', captain: 'Marc Klok', nickname: 'Maung Bandung', stadium: { name: 'Gelora Bandung Lautan Api', capacity: '38000', loc: 'Bandung', img: 'https://akcdn.detik.net.id/community/media/visual/2019/08/27/5d566fa8-6706-4069-b788-165b8786710d.jpeg?w=1200', desc: 'Markas ikonik.' }, players: [{no:10, name:'Marc Klok', pos:'Gelandang', nat:'Indonesia'}, {no:97, name:'David da Silva', pos:'Penyerang', nat:'Brasil'}, {no:9, name:'Ciro Alves', pos:'Penyerang', nat:'Brasil'}, {no:11, name:'Ferdinand Sinaga', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Nick Kuipers', pos:'Bek', nat:'Belanda'}] },
+                { id: 'persita', name: 'Persita Tangerang', city: 'Tangerang', year: '1953', color: '#800080', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Persita_Tangerang_logo_2020.svg/512px-Persita_Tangerang_logo_2020.svg.png', history: 'Didirikan 1953, posisi 4 klasemen 2025.', coach: 'Fabio Lefundes', captain: 'Muhammad Toha', nickname: 'Pendekar Cisadane', stadium: { name: 'Indomilk Arena', capacity: '30000', loc: 'Tangerang', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Indomilk_Arena_2022.jpg/1200px-Indomilk_Arena_2022.jpg', desc: 'Stadion baru.' }, players: [{no:4, name:'Muhammad Toha', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Ezequiel Vidal', pos:'Penyerang', nat:'Argentina'}, {no:8, name:'Sin Yeong-bae', pos:'Gelandang', nat:'Korea Selatan'}, {no:9, name:'Ramiro Fergonzi', pos:'Penyerang', nat:'Argentina'}, {no:5, name:'Christian Rontini', pos:'Bek', nat:'Filipina'}] },
+                { id: 'psim', name: 'PSIM Yogyakarta', city: 'Yogyakarta', year: '1929', color: '#0000FF', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/PSIM_Yogyakarta_logo.png/512px-PSIM_Yogyakarta_logo.png', history: 'Didirikan 1929, promosi ke Liga 1 2025.', coach: 'Jean-Paul van Gastel', captain: 'Susanto', nickname: 'Laskar Mataram', stadium: { name: 'Sultan Agung', capacity: '30000', loc: 'Bantul', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Stadion_Sultan_Agung_2022.jpg/1200px-Stadion_Sultan_Agung_2022.jpg', desc: 'Stadion di Bantul.' }, players: [{no:4, name:'Susanto', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Hapidin', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Rian Miziar', pos:'Penyerang', nat:'Indonesia'}, {no:8, name:'Kim Kurniawan', pos:'Gelandang', nat:'Indonesia'}, {no:5, name:'Jodi Kustiawan', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'psm', name: 'PSM Makassar', city: 'Makassar', year: '1915', color: '#C8102E', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/9/90/PSM_Makassar_logo.svg/512px-PSM_Makassar_logo.svg.png', history: 'Didirikan 1915, juara Liga 1 2023.', coach: 'Bernardo Tavares', captain: 'Yuran Fernandes', nickname: 'Juku Eja', stadium: { name: 'Gelora B.J. Habibie', capacity: '8000', loc: 'Parepare', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Gelora_BJ_Habibie_Stadium.jpg/1200px-Gelora_BJ_Habibie_Stadium.jpg', desc: 'Stadion sementara.' }, players: [{no:48, name:'Yuran Fernandes', pos:'Bek', nat:'Cape Verde'}, {no:10, name:'Wiljan Pluim', pos:'Gelandang', nat:'Belanda'}, {no:9, name:'Adilson Silva', pos:'Penyerang', nat:'Portugal'}, {no:8, name:'Akbar Tanjung', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Safrudin Tahar', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'bali', name: 'Bali United', city: 'Gianyar', year: '1989', color: '#C8102E', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/6/62/Bali_United_FC_logo.svg/512px-Bali_United_FC_logo.svg.png', history: 'Didirikan 1989, juara Liga 1 2019.', coach: 'Johnny Jansen', captain: 'Fadil Sausu', nickname: 'Serdadu Tridatu', stadium: { name: 'Kapten I Wayan Dipta', capacity: '15860', loc: 'Gianyar', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Stadion_Kapten_I_Wayan_Dipta.jpg/1200px-Stadion_Kapten_I_Wayan_Dipta.jpg', desc: 'Stadion home base.' }, players: [{no:9, name:'Ilija Spasojević', pos:'Penyerang', nat:'Indonesia'}, {no:10, name:'Privat Mbarga', pos:'Penyerang', nat:'Kamerun'}, {no:4, name:'Elias Dolah', pos:'Bek', nat:'Thailand'}, {no:22, name:'Novri Setiawan', pos:'Gelandang', nat:'Indonesia'}, {no:7, name:'Éber Bessa', pos:'Gelandang', nat:'Brasil'}] },
+                { id: 'madura', name: 'Madura United', city: 'Pamekasan', year: '1986', color: '#FF0000', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/5/5f/Madura_United_FC_2021.svg/512px-Madura_United_FC_2021.svg.png', history: 'Didirikan 1986.', coach: 'Widodo Cahyono Putro', captain: 'Lulinha', nickname: 'Laskar Sape Kerrab', stadium: { name: 'Gelora Madura Ratu Pemellingan', capacity: '15000', loc: 'Pamekasan', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Gelora_Madura_Stadium.jpg/1200px-Gelora_Madura_Stadium.jpg', desc: 'Stadion utama.' }, players: [{no:10, name:'Lulinha', pos:'Gelandang', nat:'Brasil'}, {no:8, name:'Sylvain Atieda', pos:'Bek', nat:'Prancis'}, {no:9, name:'Pedro Matos', pos:'Penyerang', nat:'Portugal'}, {no:7, name:'Telmo Castanheira', pos:'Gelandang', nat:'Portugal'}, {no:11, name:'Kiko Carneiro', pos:'Penyerang', nat:'Portugal'}] },
+                { id: 'barito', name: 'Barito Putera', city: 'Banjarmasin', year: '1988', color: '#FFD700', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Barito_Putera_logo.png/512px-Barito_Putera_logo.png', history: 'Didirikan 1988.', coach: 'Rahmad Darmawan', captain: 'Rizky Pora', nickname: 'Laskar Antasari', stadium: { name: 'Demang Lehman', capacity: '15000', loc: 'Martapura', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Stadion_Demang_Lehman.jpg/1200px-Stadion_Demang_Lehman.jpg', desc: 'Stadion home base.' }, players: [{no:26, name:'Rizky Pora', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Murilo Mendes', pos:'Penyerang', nat:'Brasil'}, {no:5, name:'Yuswanto Aditya', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Buyung Ismu Lessy', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Muhammad Firly', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'persis', name: 'Persis Solo', city: 'Solo', year: '1923', color: '#FF0000', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Persis_Solo_logo.svg/512px-Persis_Solo_logo.svg.png', history: 'Didirikan 1923.', coach: 'Milomir Seslija', captain: 'Eky Taufik', nickname: 'Laskar Sambernyawa', stadium: { name: 'Manahan', capacity: '20000', loc: 'Solo', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Stadion_Manahan_2022.jpg/1200px-Stadion_Manahan_2022.jpg', desc: 'Stadion renovasi.' }, players: [{no:5, name:'Eky Taufik', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Alexis Messidoro', pos:'Gelandang', nat:'Argentina'}, {no:99, name:'Moussa Sidek', pos:'Penyerang', nat:'Mali'}, {no:8, name:'Taufiq Febriyanto', pos:'Gelandang', nat:'Indonesia'}, {no:3, name:'Arif Budiyono', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'psis', name: 'PSIS Semarang', city: 'Semarang', year: '1932', color: '#0000FF', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/PSIS_Semarang_logo.png/512px-PSIS_Semarang_logo.png', history: 'Didirikan 1932.', coach: 'Gilbert Agius', captain: 'Septian David Maulana', nickname: 'Mahesa Jenar', stadium: { name: 'Jatidiri', capacity: '45000', loc: 'Semarang', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Stadion_Jatidiri_2022.jpg/1200px-Stadion_Jatidiri_2022.jpg', desc: 'Stadion renovasi.' }, players: [{no:29, name:'Septian David Maulana', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Riyan Ardiansyah', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Wahyu Prasetyo', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Boubacar Sanogo', pos:'Penyerang', nat:'Pantai Gading'}, {no:4, name:'Lucao', pos:'Bek', nat:'Brasil'}] },
+                { id: 'pss', name: 'PSS Sleman', city: 'Sleman', year: '1976', color: '#008000', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/PSS_Sleman_logo.png/512px-PSS_Sleman_logo.png', history: 'Didirikan 1976.', coach: 'Wagner Lopes', captain: 'Kim Kurniawan', nickname: 'Super Elang Jawa', stadium: { name: 'Maguwoharjo', capacity: '31769', loc: 'Sleman', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Stadion_Maguwoharjo_2022.jpg/1200px-Stadion_Maguwoharjo_2022.jpg', desc: 'Stadion di Sleman.' }, players: [{no:8, name:'Kim Kurniawan', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Saddil Ramdani', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Thales', pos:'Bek', nat:'Brasil'}, {no:10, name:'Jonathan Bustos', pos:'Gelandang', nat:'Argentina'}, {no:4, name:'Nurdiansyah', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'semen_padang', name: 'Semen Padang FC', city: 'Padang', year: '1980', color: '#FF0000', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0e/Semen_Padang_FC.png/512px-Semen_Padang_FC.png', history: 'Didirikan 1980.', coach: 'Eduardo Almeida', captain: 'Rishi Pratama', nickname: 'Kabau Sirah', stadium: { name: 'Haji Agus Salim', capacity: '20000', loc: 'Padang', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Stadion_Haji_Agus_Salim_2022.jpg/1200px-Stadion_Haji_Agus_Salim_2022.jpg', desc: 'Stadion di Padang.' }, players: [{no:5, name:'Rishi Pratama', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Kenneth Ngwoke', pos:'Penyerang', nat:'Nigeria'}, {no:8, name:'Rosad Setiawan', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Arsyad Yusgiantoro', pos:'Penyerang', nat:'Indonesia'}, {no:4, name:'Agus Nova Wiantara', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'rans', name: 'RANS Nusantara FC', city: 'Tangerang', year: '2012', color: '#0000FF', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/RANS_Nusantara_FC_logo.png/512px-RANS_Nusantara_FC_logo.png', history: 'Didirikan 2012.', coach: 'Francis Gillot', captain: 'Hamka Hamzah', nickname: 'The Prestige Phoenix', stadium: { name: 'Sultan Agung', capacity: '30000', loc: 'Bantul', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Stadion_Sultan_Agung_2022.jpg/1200px-Stadion_Sultan_Agung_2022.jpg', desc: 'Stadion sementara.' }, players: [{no:5, name:'Hamka Hamzah', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Tavinho', pos:'Gelandang', nat:'Portugal'}, {no:9, name:'Evandro Russo', pos:'Penyerang', nat:'Brasil'}, {no:8, name:'Mitsuru Maruoka', pos:'Gelandang', nat:'Jepang'}, {no:4, name:'Angelo Meneses', pos:'Bek', nat:'Portugal'}] },
+                { id: 'persik', name: 'Persik Kediri', city: 'Kediri', year: '1950', color: '#800080', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Logo_Persik_Kediri.png/512px-Logo_Persik_Kediri.png', history: 'Didirikan 1950.', coach: 'Marcelo Rospide', captain: 'Ezra Walian', nickname: 'Macan Putih', stadium: { name: 'Brawijaya', capacity: '10000', loc: 'Kediri', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Stadion_Brawijaya_2022.jpg/1200px-Stadion_Brawijaya_2022.jpg', desc: 'Stadion klasik.' }, players: [{no:9, name:'Ezra Walian', pos:'Penyerang', nat:'Indonesia'}, {no:4, name:'Sylvain Atieda', pos:'Bek', nat:'Gabon'}, {no:5, name:'Pedro Matos', pos:'Gelandang', nat:'Portugal'}, {no:6, name:'Telmo Castanheira', pos:'Gelandang', nat:'Portugal'}, {no:7, name:'Kiko Carneiro', pos:'Penyerang', nat:'Portugal'}] },
+                { id: 'arema', name: 'Arema FC', city: 'Malang', year: '1987', color: '#0047AB', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/2/20/Arema_FC_logo.svg/512px-Arema_FC_logo.svg.png', history: 'Didirikan 1987.', coach: 'Joel Cornelli', captain: 'Johan Ahmad Alfarizi', nickname: 'Singo Edan', stadium: { name: 'Kanjuruhan', capacity: '38000', loc: 'Malang', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Stadion_Kanjuruhan_2022.jpg/1200px-Stadion_Kanjuruhan_2022.jpg', desc: 'Stadion bersejarah.' }, players: [{no:87, name:'Julian Guevara', pos:'Gelandang', nat:'Kolombia'}, {no:41, name:'Dendi Santoso', pos:'Penyerang', nat:'Indonesia'}, {no:9, name:'Dalberto', pos:'Penyerang', nat:'Brasil'}, {no:4, name:'Syaeful Anwar', pos:'Bek', nat:'Indonesia'}, {no:5, name:'Bagas Adi Nugroho', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'persebaya', name: 'Persebaya Surabaya', city: 'Surabaya', year: '1927', color: '#00A651', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0c/Persebaya_Surabaya_logo.svg/512px-Persebaya_Surabaya_logo.svg.png', history: 'Didirikan 1927.', coach: 'Eduardo Pérez', captain: 'Bruno Moreira', nickname: 'Bajul Ijo', stadium: { name: 'Gelora Bung Tomo', capacity: '46806', loc: 'Surabaya', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Gelora_Bung_Tomo_Stadium_2022.jpg/1200px-Gelora_Bung_Tomo_Stadium_2022.jpg', desc: 'Stadion modern.' }, players: [{no:99, name:'Bruno Moreira', pos:'Penyerang', nat:'Brasil'}, {no:23, name:'Koko Ari', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Robson Duarte', pos:'Penyerang', nat:'Brasil'}, {no:8, name:'André Oktaviansyah', pos:'Gelandang', nat:'Indonesia'}, {no:5, name:'Dusan Stevanovic', pos:'Bek', nat:'Serbia'}] },
+                { id: 'bhayangkara', name: 'Bhayangkara Presisi Lampung FC', city: 'Bandar Lampung', year: '1999', color: '#FFD700', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Bhayangkara_FC_logo.png/512px-Bhayangkara_FC_logo.png', history: 'Didirikan 1999, promosi kembali ke Liga 1 2025 dengan identitas baru.', coach: 'Paul Munster', captain: 'Anderson Salles', nickname: 'The Guardians', stadium: { name: 'Sumpah Pemuda', capacity: '15000', loc: 'Bandar Lampung', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Stadion_Sumpah_Pemuda_2022.jpg/1200px-Stadion_Sumpah_Pemuda_2022.jpg', desc: 'Stadion di Lampung.' }, players: [{no:5, name:'Anderson Salles', pos:'Bek', nat:'Brasil'}, {no:10, name:'Radja Nainggolan', pos:'Gelandang', nat:'Belgia'}, {no:9, name:'Matias Mier', pos:'Penyerang', nat:'Uruguay'}, {no:8, name:'Sani Rizki Fauzi', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Awan Setho Raharjo', pos:'Kiper', nat:'Indonesia'}] }
+            ],
+            liga2: [
+                { id: 'psms', name: 'PSMS Medan', city: 'Medan', year: '1950', color: '#FF0000', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0e/PSMS_Medan_logo.svg/512px-PSMS_Medan_logo.svg.png', history: 'Didirikan 1950, klub legendaris Sumatera Utara.', coach: 'Kas Hartadi', captain: 'Joko Susilo', nickname: 'Ayam Kinantan', stadium: { name: 'Teladan', capacity: '15000', loc: 'Medan', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Stadion_Teladan_2022.jpg/1200px-Stadion_Teladan_2022.jpg', desc: 'Stadion klasik di Medan.' }, players: [{no:10, name:'Joko Susilo', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Legimin Raharjo', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Rachmad Hidayat', pos:'Bek', nat:'Indonesia'}, {no:8, name:'Syaiful Ramadhan', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Dwiki Arya', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'bekasi', name: 'Bekasi City FC', city: 'Bekasi', year: '2016', color: '#FF4500', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Bekasi_City_FC_logo.png/512px-Bekasi_City_FC_logo.png', history: 'Didirikan 2016.', coach: 'Widyantoro', captain: 'Sonny Rumahpasal', nickname: 'The Red Wolves', stadium: { name: 'Patriot Candrabhaga', capacity: '30000', loc: 'Bekasi', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Stadion_Patriot_Candrabhaga_2022.jpg/1200px-Stadion_Patriot_Candrabhaga_2022.jpg', desc: 'Stadion di Bekasi.' }, players: [{no:5, name:'Sonny Rumahpasal', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Jordi Amat', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Oktafianus Fernando', pos:'Penyerang', nat:'Indonesia'}, {no:8, name:'Egi Maulana', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Saldi Amiruddin', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'sriwijaya', name: 'Sriwijaya FC', city: 'Palembang', year: '1976', color: '#FFD700', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Sriwijaya_FC_logo.png/512px-Sriwijaya_FC_logo.png', history: 'Didirikan 1976, juara Liga 2007.', coach: 'Liestiadi', captain: 'Ambrizal', nickname: 'Laskar Wong Kito', stadium: { name: 'Gelora Sriwijaya', capacity: '23000', loc: 'Palembang', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Gelora_Sriwijaya_Stadium_2022.jpg/1200px-Gelora_Sriwijaya_Stadium_2022.jpg', desc: 'Stadion di Palembang.' }, players: [{no:5, name:'Ambrizal', pos:'Bek', nat:'Indonesia'}, {no:10, name:'Hilton Moreira', pos:'Penyerang', nat:'Brasil'}, {no:9, name:'Beto Gonçalves', pos:'Penyerang', nat:'Brasil'}, {no:8, name:'Yu Hyun-koo', pos:'Gelandang', nat:'Korea Selatan'}, {no:4, name:'Mahyadi Panggabean', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'persiraja', name: 'Persiraja Banda Aceh', city: 'Banda Aceh', year: '1957', color: '#FF4500', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Persiraja_Banda_Aceh_logo.png/512px-Persiraja_Banda_Aceh_logo.png', history: 'Didirikan 1957.', coach: 'Achmad Zulkifli', captain: 'Mukhlis Nakata', nickname: 'Laskar Rencong', stadium: { name: 'H. Dimurthala', capacity: '15000', loc: 'Banda Aceh', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Stadion_H_Dimurthala_2022.jpg/1200px-Stadion_H_Dimurthala_2022.jpg', desc: 'Stadion di Banda Aceh.' }, players: [{no:10, name:'Andryansyah', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Ferdinand Sinaga', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Muhammad Roby', pos:'Bek', nat:'Indonesia'}, {no:8, name:'Defri Rizki', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Vivin Cahyani', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'adhyaksa', name: 'Adhyaksa Farmel FC', city: 'Jakarta', year: '2017', color: '#FFD700', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Adhyaksa_Farmel_FC_logo.png/512px-Adhyaksa_Farmel_FC_logo.png', history: 'Didirikan 2017.', coach: 'TBC', captain: 'TBC', nickname: 'The Eagles', stadium: { name: 'TBC', capacity: 'TBC', loc: 'Jakarta', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200', desc: 'Stadion home base.' }, players: [{no:10, name:'Player1', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Player2', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Player3', pos:'Bek', nat:'Indonesia'}, {no:8, name:'Player4', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Player5', pos:'Bek', nat:'Indonesia'}] },
+                { id: 'deltras', name: 'Deltras Sidoarjo', city: 'Sidoarjo', year: '1989', color: '#008000', logo: 'https://upload.wikimedia.org/wikipedia/id/thumb/0/0a/Deltras_FC_logo.png/512px-Deltras_FC_logo.png', history: 'Didirikan 1989.', coach: 'Widodo C. Putro', captain: 'Rendra Tedja', nickname: 'The Lobster', stadium: { name: 'Gelora Delta', capacity: '35000', loc: 'Sidoarjo', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Gelora_Delta_Stadium_2022.jpg/1200px-Gelora_Delta_Stadium_2022.jpg', desc: 'Stadion di Sidoarjo.' }, players: [{no:10, name:'Rendra Tedja', pos:'Gelandang', nat:'Indonesia'}, {no:9, name:'Risal Amin', pos:'Penyerang', nat:'Indonesia'}, {no:5, name:'Bilibig Dian Mahrus', pos:'Bek', nat:'Indonesia'}, {no:8, name:'Riyatno Abiyoso', pos:'Gelandang', nat:'Indonesia'}, {no:4, name:'Aji Kamajaya', pos:'Bek', nat:'Indonesia'}] }
+            ]
+        };
+
+        function showSection(section) {
+            document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+            document.getElementById(section).style.display = 'block';
+            if (section === 'liga') switchLiga(document.querySelector('.tab-btn.active').id.replace('-btn', ''), document.querySelector('.tab-btn.active'));
+        }
+
+        function switchLiga(liga, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('liga1-grid').style.display = liga === 'liga1' ? 'grid' : 'none';
+            document.getElementById('liga2-grid').style.display = liga === 'liga2' ? 'grid' : 'none';
+            document.getElementById('liga-spinner').classList.add('show');
+            setTimeout(() => {
+                populateClubs(liga === 'liga1' ? clubs.liga1 : clubs.liga2, liga === 'liga1' ? 'liga1-grid' : 'liga2-grid');
+                document.getElementById('liga-spinner').classList.remove('show');
+            }, 500);
+        }
+
+        function populateClubs(clubList, gridId) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = '';
+            clubList.forEach((club, index) => {
+                const card = document.createElement('div');
+                card.className = 'club-card animate';
+                card.style = `--order: ${index + 1}; background: linear-gradient(135deg, ${club.color}20, transparent);`;
+                card.innerHTML = `
+                    <img src="${club.logo}" alt="${club.name}" class="club-logo">
+                    <h3 class="club-name">${club.name}</h3>
+                    <p class="club-city">${club.city}</p>
+                    <button class="detail-btn" onclick="showClubDetail('${club.id}')">Lihat Detail</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showClubDetail(id) {
+            const club = [...clubs.liga1, ...clubs.liga2].find(c => c.id === id);
+            if (!club) return;
+            document.getElementById('detail-logo').src = club.logo;
+            document.getElementById('detail-name').textContent = club.name;
+            document.getElementById('detail-city-year').textContent = `${club.city} - Berdiri ${club.year}`;
+            document.getElementById('detail-coach').textContent = `Pelatih: ${club.coach}`;
+            document.getElementById('detail-nickname').textContent = `Julukan: ${club.nickname}`;
+            document.getElementById('detail-history').innerHTML = `<p>${club.history}</p>`;
+            const playersGrid = document.getElementById('detail-players');
+            playersGrid.innerHTML = '';
+            club.players.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'player-card animate';
+                card.style = `--order: ${index + 1};`;
+                card.innerHTML = `<strong>#${p.no} ${p.name}</strong><br>${p.pos} | ${p.nat}`;
+                playersGrid.appendChild(card);
+            });
+            document.getElementById('detail-stadium-img').src = club.stadium.img || 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200';
+            document.getElementById('detail-stadium-info').innerHTML = `<h4>${club.stadium.name}</h4><p>Kapasitas: ${club.stadium.capacity} | ${club.stadium.loc}</p><p>${club.stadium.desc}</p>`;
+            document.getElementById('detail-identity').innerHTML = `<p>Warna Khas: <span style="color:${club.color}; font-weight: bold;">${club.color}</span></p>`;
+            showSection('detail');
+        }
+
+        function showTimelineInfo(year) {
+            const info = {
+                '1930': {title: '1930 - Berdirinya PSSI', desc: 'Didirikan oleh Soeratin Sosrosoegondo sebagai bentuk perlawanan terhadap penjajah.'},
+                '1951': {title: '1951 - Indonesia ikut Asian Games', desc: 'Debut di kancah Asia.'},
+                '1994': {title: '1994 - Lahirnya Liga Indonesia', desc: 'Kompetisi profesional pertama.'},
+                '2017': {title: '2017 - Era Liga 1', desc: 'Rebranding dan modernisasi.'},
+                '2025': {title: '2025 - Modernisasi Liga 1 dan Liga 2', desc: 'Peningkatan teknologi dan infrastruktur.'}
+            };
+            const data = info[year] || {title: '', desc: ''};
+            document.getElementById('timeline-title').textContent = data.title;
+            document.getElementById('timeline-desc').textContent = data.desc;
+            document.getElementById('timeline-info').style.display = 'block';
+        }
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 500);
+        });
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Pesan terkirim! Terima kasih.');
+        });
+
+        // Init
+        showSection('home');
+        switchLiga('liga1', document.getElementById('liga1-btn'));
+    </script>
+</body>
+</html>

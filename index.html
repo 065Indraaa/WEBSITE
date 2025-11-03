@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tribuna — Beranda</title>
+
+  <!-- Fonts & CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Tribuna</a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="liga.html">Liga</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">Sepak Bola Indonesia: Dari Akar Rumput Hingga Liga Profesional</h1>
+      <p class="hero-sub">Menelusuri sejarah, klub, dan para pemain yang membangun wajah sepak bola tanah air.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="liga.html">Jelajahi Liga</a>
+        <a class="btn btn-outline" href="#timeline">Sejarah</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container" style="text-align:center;">
+
+    <section id="berita" class="section">
+  <div class="news-grid" id="news-container"></div>
+</section>
+
+<script>
+fetch("http://localhost:3000/api/berita")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("news-container");
+    container.innerHTML = "";
+    data.forEach(item => {
+      container.innerHTML += `
+        <article class="news-item">
+          <img src="${item.gambar}" alt="${item.judul}">
+          <div class="news-body">
+            <h3>${item.judul}</h3>
+            <p>${item.isi}</p>
+          </div>
+        </article>
+      `;
+    });
+  });
+</script>
+
+
+    <!-- ===== STATISTIK ===== -->
+    <section class="section">
+      <div class="stats-grid" style="max-width:800px;margin:0 auto;">
+        <div class="stat"><div class="stat-number">18</div><div class="stat-label">Klub Liga 1</div></div>
+        <div class="stat"><div class="stat-number">18</div><div class="stat-label">Klub Liga 2</div></div>
+        <div class="stat"><div class="stat-number">&gt;600</div><div class="stat-label">Pemain Terdaftar</div></div>
+        <div class="stat"><div class="stat-number">1930</div><div class="stat-label">Sejak Tahun</div></div>
+      </div>
+    </section>
+
+    <!-- ===== TIMELINE ===== -->
+    <section id="timeline" class="section">
+      <h2 class="section-title">Sejarah Singkat</h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+
+        <!-- Item Timeline -->
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 
+              2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 
+              2-2V6c0-1.1-.9-2-2-2zm0 
+              16H5V10h14v10zm0-12H5V6h14v2z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="year">1930</span>
+            <h3>Berdirinya PSSI</h3>
+            <p>PSSI berdiri di Yogyakarta pada 19 April 1930, menandai awal sejarah sepak bola modern di Indonesia.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 
+              2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 
+              2-2V6c0-1.1-.9-2-2-2zm0 
+              16H5V10h14v10zm0-12H5V6h14v2z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="year">1951</span>
+            <h3>Asian Games Pertama</h3>
+            <p>Indonesia berpartisipasi dalam Asian Games pertama, menandai debut internasional sepak bola nasional di Asia.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 
+              2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 
+              2-2V6c0-1.1-.9-2-2-2zm0 
+              16H5V10h14v10zm0-12H5V6h14v2z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="year">1994</span>
+            <h3>Lahirnya Liga Indonesia</h3>
+            <p>Liga Indonesia diluncurkan sebagai kompetisi profesional pertama, menggantikan sistem Perserikatan.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 
+              2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 
+              2-2V6c0-1.1-.9-2-2-2zm0 
+              16H5V10h14v10zm0-12H5V6h14v2z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="year">2017</span>
+            <h3>Era Liga 1 Dimulai</h3>
+            <p>Liga Indonesia berganti nama menjadi Liga 1, membuka babak baru profesionalisme sepak bola tanah air.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 
+              2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 
+              2-2V6c0-1.1-.9-2-2-2zm0 
+              16H5V10h14v10zm0-12H5V6h14v2z"/>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <span class="year">2025</span>
+            <h3>Modernisasi Kompetisi</h3>
+            <p>Transformasi digital dan peningkatan infrastruktur klub menandai era baru sepak bola Indonesia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <strong>Tribuna</strong> — Portal Sepak Bola Indonesia</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="js/script.js"></script>
+</body>
+</html>
